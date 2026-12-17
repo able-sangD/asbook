@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6f0">
+<title>Our Little Library | ALIN & Sangmin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f5f4ee;
+  --paper: #fffefa;
+  --ink: #29372f;
+  --muted: #7c877f;
+  --line: #e7e7dd;
+  --green: #718879;
+  --pale: #edf1eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans KR", Arial, sans-serif;
+}
+
+.wrap {
+  max-width: 1050px;
+  margin: auto;
+  padding: 30px 20px 60px;
+}
+
+/* 상단 소개 */
+
+.hero {
+  text-align: center;
+  padding: 24px 0 28px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: var(--green);
+  font-weight: 700;
+}
+
+h1 {
+  font-family: "Gowun Batang", Georgia, serif;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  margin: 12px 0 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+
+/* 프로필 */
+
+.people {
+  display: flex;
+  justify-content: center;
+  gap: clamp(25px, 8vw, 100px);
+  margin: 28px 0 8px;
+}
+
+.person {
+  width: 130px;
+  text-align: center;
+}
+
+.portrait {
+  width: 112px;
+  height: 112px;
+  margin: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8ece5;
+  border: 4px solid var(--paper);
+  box-shadow: 0 4px 18px #28372e12;
+  display: grid;
+  place-items: center;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fallback {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: var(--green);
+}
+
+.person strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: .08em;
+}
+
+.person small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+/* 작성 카드 */
+
+.card {
+  max-width: 760px;
+  margin: 22px auto 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 8px 24px #26352b08;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5d6c62;
+  margin: 15px 0 6px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  outline: none;
+}
+
+textarea {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #9aac9d;
+  box-shadow: 0 0 0 3px #9aac9d22;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* 버튼 */
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  opacity: .85;
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: #657e6d;
+  color: white;
+}
+
+.soft {
+  background: var(--pale);
+  color: #526258;
+}
+
+/* 안내 및 하단 */
+
+.notice {
+  margin-top: 18px;
+  padding: 13px 15px;
+  background: #f7f1e8;
+  border-radius: 12px;
+  color: #796e5d;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+footer {
+  text-align: center;
+  color: #9aa39b;
+  font-family: "Gowun Batang", Georgia, serif;
+  font-size: 12px;
+  margin-top: 32px;
+}
+
+/* 모바일 */
+
+@media(max-width:760px) {
+  .wrap {
+    padding: 20px 14px 40px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .person {
+    width: 112px;
+  }
+
+  .portrait {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media(max-width:380px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">A LITTLE SPACE FOR OUR THOUGHTS</div>
+
+  <h1>Our Little Library</h1>
+
+  <div class="subtitle">
+    ALIN & SANGMIN · OUR READING JOURNEY
+  </div>
+
+  <div class="people">
+
+    <div class="person">
+      <div class="portrait">
+        <img
+          src="아린.png"
+          alt="아린이 그려준 얼굴"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+        >
+        <span class="fallback" style="display:none">A</span>
+      </div>
+      <strong>아린</strong>
+      <small>ALIN</small>
+    </div>
+
+    <div class="person">
+      <div class="portrait">
+        <img
+          src="상민.png"
+          alt="상민이 그려준 얼굴"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+        >
+        <span class="fallback" style="display:none">S</span>
+      </div>
+      <strong>상민</strong>
+      <small>SANGMIN</small>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<section class="card">
+
+  <h3>오늘의 독서 기록</h3>
+
+  <div class="row">
+    <div>
+      <label for="writer">작성자</label>
+      <select id="writer">
+        <option>아린</option>
+        <option>상민</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="date">작성일</label>
+      <input id="date" type="date">
+    </div>
+  </div>
+
+  <label for="book">책 제목</label>
+  <input
+    id="book"
+    placeholder="책 제목을 적어주세요."
+  >
+
+  <label for="quote">마음에 남은 문장</label>
+  <textarea
+    id="quote"
+    placeholder="오래 기억하고 싶은 문장이나 장면을 적어보세요."
+  ></textarea>
+
+  <label for="feeling">읽고 난 뒤의 감상</label>
+  <textarea
+    id="feeling"
+    placeholder="무엇을 느끼고 생각했나요?"
+  ></textarea>
+
+  <label for="insight">나에 대해 새롭게 발견한 점</label>
+  <textarea
+    id="insight"
+    placeholder="책을 통해 나의 마음이나 가치관을 돌아본 부분."
+  ></textarea>
+
+  <label for="question">상대방에게 묻고 싶은 질문</label>
+  <textarea
+    id="question"
+    placeholder="상대방의 생각이 궁금해진 질문을 적어보세요."
+  ></textarea>
+
+  <div class="actions">
+    <button class="primary" id="image">
+      감상 카드 PNG 저장
+    </button>
+
+    <button class="soft" id="reset">
+      새 기록 쓰기
+    </button>
+  </div>
+
+  <div class="notice">
+    작성한 독서 기록은 PNG 이미지로 저장할 수 있습니다.
+    이미지 저장 전까지 작성 내용은 이 페이지에만 표시됩니다.
+    페이지를 새로고침하면 작성 중인 내용은 사라집니다.
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  Read slowly. Share sincerely.
+</footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const fields = [
+  "writer",
+  "date",
+  "book",
+  "quote",
+  "feeling",
+  "insight",
+  "question"
+];
+
+// 한국 시간 기준 오늘 날짜
+function setToday() {
+  const now = new Date();
+  const local = new Date(
+    now.getTime() - now.getTimezoneOffset() * 60000
+  );
+
+  $("date").value = local.toISOString().slice(0, 10);
+}
+
+setToday();
+
+
+// 새 기록 작성
+$("reset").addEventListener("click", () => {
+  const confirmed = confirm(
+    "작성 중인 내용을 모두 지우고 새 기록을 작성할까요?"
+  );
+
+  if (!confirmed) return;
+
+  ["book", "quote", "feeling", "insight", "question"]
+    .forEach(id => $(id).value = "");
+
+  setToday();
+});
+
+
+// 이미지 저장
+$("image").addEventListener("click", async () => {
+
+  const data = Object.fromEntries(
+    fields.map(id => [id, $(id).value.trim()])
+  );
+
+  if (!data.book) {
+    alert("책 제목을 입력해주세요.");
+    $("book").focus();
+    return;
+  }
+
+  if (!data.quote && !data.feeling &&
+      !data.insight && !data.question) {
+    alert("감상 내용을 하나 이상 작성해주세요.");
+    return;
+  }
+
+  // 한글 웹폰트 로딩 대기
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  const W = 1080;
+  const pad = 88;
+  const innerWidth = W - pad * 2;
+
+  const sections = [
+    ["마음에 남은 문장", data.quote],
+    ["읽고 난 뒤의 감상", data.feeling],
+    ["나에 대해 새롭게 발견한 점", data.insight],
+    ["상대방에게 묻고 싶은 질문", data.question]
+  ];
+
+  const font = '29px "Noto Sans KR", sans-serif';
+
+  // 문장 자동 줄바꿈
+  function wrapText(text, maxWidth) {
+    ctx.font = font;
+
+    const paragraphs = (text || "작성하지 않았어요.").split("\n");
+    const result = [];
+
+    paragraphs.forEach(paragraph => {
+      if (!paragraph) {
+        result.push("");
+        return;
+      }
+
+      let line = "";
+
+      for (const char of paragraph) {
+        const test = line + char;
+
+        if (line && ctx.measureText(test).width > maxWidth) {
+          result.push(line);
+          line = char;
+        } else {
+          line = test;
+        }
+      }
+
+      result.push(line);
+    });
+
+    return result;
+  }
+
+  // 이미지 높이 계산
+  let totalHeight = 420;
+
+  const sectionLines = sections.map(([title, text]) => {
+    const lines = wrapText(text, innerWidth);
+    totalHeight += 65 + lines.length * 49 + 45;
+
+    return { title, lines };
+  });
+
+  totalHeight += 90;
+
+  canvas.width = W;
+  canvas.height = totalHeight;
+
+  // 배경
+  ctx.fillStyle = "#f8f7f1";
+  ctx.fillRect(0, 0, W, totalHeight);
+
+  // 테두리
+  ctx.strokeStyle = "#d9dfd5";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(
+    35, 35,
+    W - 70,
+    totalHeight - 70
+  );
+
+  // 상단 제목
+  ctx.fillStyle = "#718879";
+  ctx.font = 'bold 22px Arial, sans-serif';
+  ctx.fillText(
+    "A LITTLE SPACE FOR OUR THOUGHTS",
+    pad, 110
+  );
+
+  ctx.fillStyle = "#29372f";
+  ctx.font = '54px "Gowun Batang", Georgia, serif';
+  ctx.fillText("Our Reading Journal", pad, 190);
+
+  // 책 제목
+  ctx.fillStyle = "#29372f";
+  ctx.font = 'bold 31px "Noto Sans KR", sans-serif';
+
+  const bookLines = wrapText(data.book, innerWidth);
+  let bookY = 260;
+
+  bookLines.forEach(line => {
+    ctx.fillText(line, pad, bookY);
+    bookY += 43;
+  });
+
+  // 작성자 및 날짜
+  let y = bookY + 35;
+
+  ctx.fillStyle = "#78847f";
+  ctx.font = '23px "Noto Sans KR", sans-serif';
+
+  ctx.fillText(
+    `${data.writer}  ·  ${data.date}`,
+    pad, y
+  );
+
+  y += 65;
+
+  // 각 감상 항목
+  sectionLines.forEach(section => {
+
+    ctx.fillStyle = "#718879";
+    ctx.font = 'bold 25px "Noto Sans KR", sans-serif';
+
+    ctx.fillText(section.title, pad, y);
+
+    y += 55;
+
+    ctx.fillStyle = "#303b34";
+    ctx.font = font;
+
+    section.lines.forEach(line => {
+      ctx.fillText(line, pad, y);
+      y += 49;
+    });
+
+    y += 35;
+
+    // 구분선
+    ctx.strokeStyle = "#e2e5dc";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad, y - 12);
+    ctx.lineTo(W - pad, y - 12);
+    ctx.stroke();
+  });
+
+  // 하단 문구
+  ctx.fillStyle = "#89958b";
+  ctx.font = 'italic 22px Georgia, serif';
+
+  ctx.fillText(
+    "Read slowly. Share sincerely.",
+    pad,
+    totalHeight - 65
+  );
+
+  // PNG 다운로드
+  const link = document.createElement("a");
+
+  const safeWriter = data.writer.replace(/[\\/:*?"<>|]/g, "");
+  const safeBook = data.book.replace(/[\\/:*?"<>|]/g, "").slice(0, 30);
+
+  link.download = `${safeWriter}_${safeBook}_독서기록.png`;
+  link.href = canvas.toDataURL("image/png");
+
+  link.click();
+});
+
+</script>
+</body>
+</html>
